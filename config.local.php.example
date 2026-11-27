@@ -1,0 +1,9 @@
+<?php
+/**
+ * Copia este archivo como config.local.php en el servidor (no lo subas a git).
+ * Las credenciales las obtienes en cPanel → Bases de datos MySQL.
+ */
+$dbHost = 'localhost';
+$dbUser = 'tu_usuario_mysql';
+$dbPass = 'tu_contraseña';
+$dbName = 'tu_base_de_datos';

@@ -1,0 +1,23 @@
+DirectoryIndex index.php
+
+RewriteEngine On
+
+# Producción: www va al dominio principal
+RewriteCond %{HTTP_HOST} ^www\.beautysecret\.beauty$ [NC]
+RewriteRule ^ https://beautysecret.beauty%{REQUEST_URI} [L,R=301]
+
+# HTTPS en el hosting. En localhost se queda en HTTP.
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTP_HOST} !^localhost(:\d+)?$ [NC]
+RewriteCond %{HTTP_HOST} !^127\.0\.0\.1(:\d+)?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# No exponer configuración, SQL ni diagnósticos
+RewriteRule (^|/)(config\.php|config\.local\.php|diagnostico\.php|error_log)$ - [F,L]
+RewriteRule ^sql/ - [F,L]
+
+# Subidas: no ejecutar PHP
+RewriteRule ^uploads/.*\.(php|phtml|php5)$ - [F,L]
+
+Options -Indexes
